@@ -1,0 +1,7 @@
+# Local machine overrides
+.bashrc.d/local.sh
+
+# Temp / logs
+*.log
+*.tmp
+.DS_Store
