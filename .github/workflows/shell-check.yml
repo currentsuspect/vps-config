@@ -1,0 +1,35 @@
+name: shell-check
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  shell-check:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@692973e3d937129bcbf40652eb9f2f61becf3332
+
+      - name: Install shellcheck
+        run: sudo apt-get update && sudo apt-get install -y shellcheck
+
+      - name: Bash syntax check
+        run: |
+          bash -n .bashrc
+          find .bashrc.d -type f -name '*.sh' -print0 | xargs -0 -n1 bash -n
+          bash -n bootstrap-apt.sh
+          bash -n first-boot.sh
+          bash -n install.sh
+          bash -n verify.sh
+          bash -n vps-doctor
+
+      - name: Shellcheck
+        run: |
+          shellcheck -s bash .bashrc
+          find .bashrc.d -type f -name '*.sh' -print0 | xargs -0 -r shellcheck -s bash
+          shellcheck bootstrap-apt.sh first-boot.sh install.sh verify.sh vps-doctor
