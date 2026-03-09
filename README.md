@@ -124,8 +124,12 @@ The config guards many optional integrations. Missing optional tools should not 
 
 Use `~/.bashrc.d/local.sh` for host-specific paths, aliases, SSH shortcuts, and anything you don't want baked into the generic bundle.
 
+## CI
+
+A lightweight GitHub Actions workflow checks bash syntax and runs ShellCheck on shell files.
+
 ## Suggested next upgrades
 
-- move this bundle into a dedicated dotfiles repo
 - add non-Ubuntu bootstrap support
 - add service/bootstrap helpers for Docker + OpenClaw + PM2 apps
+- add smoke-test profiles for CI containers
